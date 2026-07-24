@@ -14,6 +14,7 @@ import numpy as np
 import pygame
 from engine.game import Game, TILE, PLAYER_W, PLAYER_H, ENEMY_W, ENEMY_H
 from engine.levels import level_1
+from render import skin
 
 SCALE = 3
 SCREEN_W, SCREEN_H = 1280, 720
@@ -68,34 +69,29 @@ def _draw_world(surf, lv, cam_x, enemies, font):
         sx = col * ts - cam_x
         if not lv.is_solid(col, lv.ground_top):
             pygame.draw.rect(surf, PIT, (sx, ground_baseline, ts, SCREEN_H - ground_baseline))
-    # blocs solides
+    # tuiles Kenney (sol / tuyau / bloc) selon le type + « bord supérieur »
     for col in range(c0, c1):
-        sx = col * ts - cam_x
+        sx = int(col * ts - cam_x)
         for row in range(lv.h):
             if lv.solid[row, col]:
-                sy = row * ts
-                pygame.draw.rect(surf, GROUND, (sx, sy, ts, ts))
-                pygame.draw.rect(surf, GROUND_TOP, (sx, sy, ts, 4))
-    # drapeau
-    fx = lv.flag_x * SCALE - cam_x
-    if -20 < fx < SCREEN_W + 20:
-        pygame.draw.rect(surf, (240, 240, 240), (fx, 3 * ts, 4, 8 * ts))
-        pygame.draw.polygon(surf, (230, 60, 60),
-                            [(fx + 4, 3 * ts), (fx + 4 + 34, 3 * ts + 14), (fx + 4, 3 * ts + 28)])
-    # mobs
+                top = (row == 0) or (not lv.solid[row - 1, col])
+                surf.blit(skin.tile(int(lv.tkind[row, col]), top, ts), (sx, row * ts))
+    # drapeau d'arrivée
+    fx = int(lv.flag_x * SCALE - cam_x)
+    if -ts < fx < SCREEN_W + ts:
+        surf.blit(skin.flag(ts), (fx, (lv.ground_top - 1) * ts))
+    # mobs (sprites Kenney)
     for (kind, ex, ey, ew, eh) in enemies:
-        pygame.draw.rect(surf, ENEMY_COLORS.get(kind, (70, 40, 30)),
-                         (int(ex * SCALE - cam_x), int(ey * SCALE),
-                          int(ew * SCALE), int(eh * SCALE)))
+        surf.blit(skin.enemy(kind, int(ew * SCALE), int(eh * SCALE)),
+                  (int(ex * SCALE - cam_x), int(ey * SCALE)))
 
 
-def _draw_ghost(surf, x, y, cam_x, color, active):
-    w, h = PLAYER_W * SCALE, PLAYER_H * SCALE
-    g = pygame.Surface((w, h), pygame.SRCALPHA)
-    a = 230 if active else 70
-    g.fill((*color, a))
-    pygame.draw.rect(g, (255, 255, 255, a), (0, 0, w, h), 2)
-    surf.blit(g, (int(x * SCALE - cam_x), int(y * SCALE)))
+def _draw_ghost(surf, x, y, cam_x, name, active):
+    size = PLAYER_H * SCALE + 10
+    spr = skin.player(name, size, 255 if active else 90)
+    px = int(x * SCALE - cam_x) + (PLAYER_W * SCALE) // 2 - size // 2
+    py = int(y * SCALE) + PLAYER_H * SCALE - size
+    surf.blit(spr, (px, py))
 
 
 def _legend(surf, font):
@@ -161,7 +157,7 @@ def render(gens, out, stride=1, freeze=12):
             for name, p in paths.items():
                 active = f < len(p) - 1
                 x, y = p[min(f, len(p) - 1)]
-                _draw_ghost(surf, x, y, cam_x, tuple(META[name]["color"]), active)
+                _draw_ghost(surf, x, y, cam_x, name, active)
             # HUD
             _text(surf, f"Génération {gen}", 24, 20, big)
             pct = 100 * min(leader, flag_x) / flag_x

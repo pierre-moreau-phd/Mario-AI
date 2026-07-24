@@ -93,7 +93,7 @@ def render(out, stride=3):
             t = trajs[n]
             active = f < len(t) - 1
             x, y = t[min(f, len(t) - 1)]
-            _draw_ghost(surf, x, y, cam_x, tuple(VARIANTS[n]["color"]), active)
+            _draw_ghost(surf, x, y, cam_x, n, active)
 
         _text(surf, "NIVEAU JAMAIS VU", 24, 20, big)
         # légende + statut, panneau translucide en haut à gauche (zone de ciel)

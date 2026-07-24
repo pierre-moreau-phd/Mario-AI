@@ -7,3 +7,7 @@ __pycache__/
 runs/*.mp4
 runs/*.log
 runs/*.png
+# assets : garder les PNG CC0 (Tiles), exclure zip + projets d'éditeur
+assets/*.zip
+assets/kenney/Tiled/
+assets/kenney/Construct 3/

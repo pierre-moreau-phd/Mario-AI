@@ -166,15 +166,18 @@ class Level:
         self.w, self.h = w_cols, h_rows
         self.ground_top = ground_top
         self.solid = np.zeros((h_rows, w_cols), dtype=bool)
+        self.tkind = np.zeros((h_rows, w_cols), dtype=np.uint8)  # 0 vide · 1 sol · 2 tuyau · 3 bloc
         self.spawns = []                        # (kind, col, row/extra)
         self.start = (3 * TILE, (ground_top - 3) * TILE)
         self.flag_col = w_cols - 4
 
-    def fill_solid(self, c0, c1, r0, r1):
+    def fill_solid(self, c0, c1, r0, r1, kind=1):
         self.solid[r0:r1 + 1, c0:c1 + 1] = True
+        self.tkind[r0:r1 + 1, c0:c1 + 1] = kind
 
     def carve(self, c0, c1, r0, r1):
         self.solid[r0:r1 + 1, c0:c1 + 1] = False
+        self.tkind[r0:r1 + 1, c0:c1 + 1] = 0
 
     def add_goomba(self, col, row=None):
         self.spawns.append(("goomba", col, row if row is not None else self.ground_top - 1))

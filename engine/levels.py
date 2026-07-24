@@ -19,12 +19,12 @@ def _base(w_cols):
 def _pipe(lv, col, height):
     """Tuyau large de 2 tuiles. Retourne la rangée du haut du tuyau."""
     top = GROUND_TOP - height
-    lv.fill_solid(col, col + 1, top, GROUND_TOP - 1)
+    lv.fill_solid(col, col + 1, top, GROUND_TOP - 1, kind=2)   # 2 = tuyau
     return top
 
 
 def _blocks(lv, c0, c1, row):
-    lv.fill_solid(c0, c1, row, row)
+    lv.fill_solid(c0, c1, row, row, kind=3)                    # 3 = bloc « ? »
 
 
 def _staircase(lv, col0, steps):
