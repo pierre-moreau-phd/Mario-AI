@@ -4,6 +4,16 @@ Des IA apprennent à jouer à un platformer (recréation fidèle de World 1-1, *
 primitives / assets libres — aucun asset Nintendo**) par **neuroévolution**, avec
 une seule variable : **la portée de vision**. Épisode de la série IA × jeu vidéo.
 
+## État (2026-07-25) — ⏸️ en pause avant montage
+Code, expériences et **2 vidéos-preuve** faits. Il ne reste que le **montage narré**,
+en pause en attendant la voix off (PC GPU à rallumer).
+👉 **Reprise** : tout est décrit dans [`montage/README.md`](montage/README.md).
+- ✅ Moteur (physique Mario + Goomba / Koopa+carapace / Piranha) · **World 1-1 recréé**
+- ✅ Neuroévolution · thèse chiffrée (voir ci-dessous)
+- ✅ Preuves : `runs/act1_learn.mp4`, `runs/generalize.mp4` (skin **Kenney CC0**)
+- ✅ Script + narration au format studio (`SCRIPT.md`, `montage/`)
+- ⏸️ Montage long ~10 min + 2 shorts — attend la voix off
+
 ## Ce que montre l'expérience
 - **Sur le niveau appris (1-1)** : la vision ne sert à rien — la quasi-aveugle
   (2 cases) maîtrise le niveau **la première**, celle qui voit le plus **en dernier**
