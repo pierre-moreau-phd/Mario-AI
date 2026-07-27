@@ -25,17 +25,17 @@ Variantes (couleur = personnage) : 🟥 voit 2 cases · 🟦 5 · 🟩 8 · 🟨
 > Personne ne leur a expliqué les règles. Elles apprennent par **évolution** :
 > à chaque génération, les meilleures se reproduisent, les pires disparaissent. »
 
-### 2. ACTE 1 — « Sur ce niveau, la vue ne sert à rien » (1:30–3:30)
-*Visuel : act1_learn.mp4 — génération 0, la rouge (quasi-aveugle) atteint le drapeau pendant que les autres galèrent.*
-> « Intuitivement, celle qui voit le plus loin devrait gagner. C'est l'inverse.
-> Dès la **toute première génération**, c'est la quasi-aveugle — deux cases — qui
-> boucle le niveau. La verte, elle, met plusieurs générations de plus. »
-*Beat : compteur "1re victoire" 🟥 gén 0 · 🟦 gén 1 · 🟩 gén 3 · 🟨 gén 6.*
-> « Plus une IA reçoit d'informations, plus elle met de temps à apprendre : voir
-> loin, c'est un plus grand labyrinthe de possibilités à explorer. Et le plus fou :
-> trois de ces IA **ne voient même pas les ennemis**. Elles les écrasent sans les
-> voir, juste en suivant le sol. Pour un niveau qu'on apprend par cœur, voir loin
-> est un **handicap**. »
+### 2. ACTE 1 — « Sur le niveau appris, la vision ne décide rien » (1:30–3:15)
+*Visuel : act1_learn.mp4 — au fil des générations, les 4 finissent le niveau.*
+> « Première surprise : sur ce niveau-là, la portée de vision ne change presque
+> rien. En quelques générations, elles le bouclent **toutes** — deux cases comme
+> huit, à une poignée de générations près. On pourrait croire que voir loin ne
+> sert à rien. »
+*Beat : compteur "1re victoire" 🟩 gén 1 · 🟥 gén 2 · 🟦 gén 3 · 🟨 gén 9 (celle qui voit AUSSI les ennemis apprend en dernier).*
+> « Et le plus troublant : trois de ces IA **ne voient même pas les ennemis**.
+> Elles les écrasent sans les voir, juste en suivant le sol. Alors, la vision,
+> vraiment inutile ? C'est ce que je croyais. Sauf qu'apprendre **un** niveau, ce
+> n'est pas jouer à Mario. C'est le mémoriser. »
 
 ### 3. ACTE 2 — « L'inconnu change tout » (3:30–6:30)
 *Visuel : transition. Un niveau généré aléatoirement, jamais vu.*
@@ -98,9 +98,9 @@ Variantes (couleur = personnage) : 🟥 voit 2 cases · 🟦 5 · 🟩 8 · 🟨
 ---
 
 ## Clips à produire (rendu)
-- ✅ `runs/act1_learn.mp4` — apprentissage sur 1-1 (gén 0/1/3/6).
-- ✅ `runs/generalize.mp4` — 4 champions sur un niveau inédit.
+- ✅ `runs/act1_learn.mp4` — apprentissage sur le 1-1 fidèle (gén 0/1/3/9).
+- ✅ `runs/shared_race.mp4` — **course partagée** : 4 IA, 1 monde, **vraies collisions** (Act 2 / cold open).
+- ✅ `runs/generalize.mp4` — variante « fantômes » (runs séparés) — garder pour les cartes de stats.
 - ⬜ Carte de vision (schéma 2/5/8 cases devant le perso).
 - ⬜ Carte de scores animée (27/44/71 % ; 🟩 71 vs 🟨 43).
-- ⬜ Éventuel : compteur « 1re victoire par gén » (Acte 1).
-- ⬜ Polish caméra : plan large « départ groupé » pour dramatiser les morts.
+- ⬜ Polish caméra : plan large « départ groupé » pour dramatiser les morts précoces.
