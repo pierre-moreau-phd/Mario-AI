@@ -4,8 +4,8 @@ pipeline studio (split par phrase + reroll anti-hallucination + padding)."""
 
 SEGMENTS = [
     ("s1_hook",
-     "Ces intelligences artificielles découvrent ce niveau pour la toute première "
-     "fois, et une seule d'entre elles parviendra à le terminer."),
+     "Ces intelligences artificielles découvrent le premier niveau de Mario pour "
+     "la toute première fois, et une seule d'entre elles parviendra à le terminer."),
     ("s2_setup",
      "Elles sont pourtant identiques : la seule différence, c'est jusqu'où porte "
      "leur regard, deux cases devant elles, ou bien huit."),

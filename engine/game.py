@@ -350,7 +350,10 @@ class Game:
         return (not self.alive) or self.won
 
     # --- perception (l'axe de variation des IA) ---
-    def sense(self, ahead, back=1, up=2, down=2, see_enemies=False):
+    def sense(self, ahead, back=1, up=2, down=2, see_enemies=False, enemy_channel="inline"):
+        """enemy_channel: 'inline' = l'ennemi écrase le décor dans la grille
+        (encodage d'origine, ambigu) ; 'separate' = décor intact + une 2e grille
+        dédiée aux ennemis (encodage propre)."""
         pc = int((self.x + PLAYER_W / 2) // TILE)
         pr = int((self.y + PLAYER_H / 2) // TILE)
         danger = set()
@@ -359,23 +362,32 @@ class Game:
                 if e.alive and e.hittable:
                     danger.add((int((e.x + e.w / 2) // TILE),
                                 int((e.y + e.h / 2) // TILE)))
-        cells = []
+        sep = see_enemies and enemy_channel == "separate"
+        terrain, enemies = [], []
         for dr in range(-up, down + 1):
             for dc in range(-back, ahead + 1):
                 c, r = pc + dc, pr + dr
-                if see_enemies and (c, r) in danger:
-                    cells.append(-1.0)
+                is_en = see_enemies and (c, r) in danger
+                if see_enemies and not sep and is_en:
+                    terrain.append(-1.0)
                 elif self.level.is_solid(c, r):
-                    cells.append(1.0)
+                    terrain.append(1.0)
                 else:
-                    cells.append(0.0)
+                    terrain.append(0.0)
+                if sep:
+                    enemies.append(1.0 if is_en else 0.0)
         extra = np.array([np.clip(self.vx / MAX_VX, -1, 1),
                           self.vy / MAX_FALL,
                           1.0 if self.on_ground else 0.0], dtype=np.float32)
-        return np.concatenate([np.array(cells, dtype=np.float32), extra])
+        parts = [np.array(terrain, dtype=np.float32)]
+        if sep:
+            parts.append(np.array(enemies, dtype=np.float32))
+        parts.append(extra)
+        return np.concatenate(parts)
 
-    def obs_size(self, ahead, back=1, up=2, down=2, see_enemies=False):
-        return (back + ahead + 1) * (up + down + 1) + 3
+    def obs_size(self, ahead, back=1, up=2, down=2, see_enemies=False, enemy_channel="inline"):
+        grid = (back + ahead + 1) * (up + down + 1)
+        return grid + 3 + (grid if (see_enemies and enemy_channel == "separate") else 0)
 
     def fitness(self):
         f = self.max_x

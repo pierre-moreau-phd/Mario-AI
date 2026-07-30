@@ -95,7 +95,7 @@ def build(out):
         n = int(dur * FPS)
         starts.append((vname, len(frames) + int(LEAD * FPS)))
         # texte du sous-titre courant
-        cap_text = dict(s1_hook="Une seule le finira.",
+        cap_text = dict(s1_hook="Le 1er niveau de Mario. Une seule le finira.",
                         s2_setup="Deux cases, ou huit.")
         for i in range(n):
             if bas == "cta":
@@ -103,7 +103,10 @@ def build(out):
                 _text(surf, "L'intelligence,", F_MID, W // 2, 780)
                 _text(surf, "ce n'est pas tout voir.", F_MID, W // 2, 850)
                 _text(surf, "Voir ce qui compte.", F_TITLE, W // 2, 990, COINS)
-                _text(surf, "▶  Abonne-toi", F_MID, W // 2, 1180)
+                _text(surf, "Abonne-toi", F_MID, W // 2, 1180)
+                tw = F_MID.size("Abonne-toi")[0]      # triangle « play » dessiné (pas d'emoji)
+                tx = W // 2 - tw // 2 - 48
+                pygame.draw.polygon(surf, COINS, [(tx, 1158), (tx, 1202), (tx + 36, 1180)])
                 frames.append(pygame.image.tostring(surf, "RGB"))
                 continue
             surf.fill(INK)
