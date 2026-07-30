@@ -1,19 +1,24 @@
-"""Narration du SHORT 9:16 (hook -> reveal -> twist -> CTA). ~35 s."""
+"""Narration du SHORT 9:16. Phrases fluides de longueur moyenne (les phrases
+très courtes / mots isolés déclenchent des artefacts XTTS). Générée via le
+pipeline studio (split par phrase + reroll anti-hallucination + padding)."""
 
 SEGMENTS = [
     ("s1_hook",
-     "Ces intelligences artificielles découvrent ce niveau pour la première fois. "
-     "Une seule va le finir."),
+     "Ces intelligences artificielles découvrent ce niveau pour la toute première "
+     "fois, et une seule d'entre elles parviendra à le terminer."),
     ("s2_setup",
-     "Elles sont identiques. La seule différence : jusqu'où elles voient. "
-     "Deux cases, ou huit."),
+     "Elles sont pourtant identiques : la seule différence, c'est jusqu'où porte "
+     "leur regard, deux cases devant elles, ou bien huit."),
     ("s3_reveal",
-     "Sur des niveaux jamais vus, l'écart est brutal. Deux cases : vingt-sept "
-     "pour cent. Huit cases : soixante et onze. Voir loin, c'est une assurance "
-     "contre l'imprévu."),
+     "Sur des niveaux qu'elles n'ont jamais vus, l'écart devient énorme. Avec deux "
+     "cases de vision, elles réussissent vingt-sept pour cent des niveaux. Avec "
+     "huit cases, elles montent à soixante et onze pour cent. Voir loin, c'est une "
+     "véritable assurance contre l'imprévu."),
     ("s4_twist",
-     "Mais si on lui montre aussi les ennemis, elle retombe à quarante-trois pour "
-     "cent. Trop voir, ça nuit."),
+     "Mais voici le piège. Si on lui donne en plus la vue des ennemis, elle "
+     "retombe à quarante-trois pour cent. Trop d'informations finissent par la "
+     "desservir."),
     ("s5_cta",
-     "L'intelligence, ce n'est pas tout voir. C'est voir ce qui compte. Abonne-toi."),
+     "L'intelligence, ce n'est donc pas tout voir, mais bien voir ce qui compte "
+     "vraiment. Abonne-toi pour la suite de l'expérience."),
 ]
