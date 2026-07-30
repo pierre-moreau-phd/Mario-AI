@@ -62,7 +62,7 @@ Variantes (couleur = personnage) : 🟥 voit 2 cases · 🟦 5 · 🟩 8 · 🟨
 > « Elle est **moins bonne**. Lui donner les yeux pour les ennemis l'a rendue moins
 > capable. Trop d'informations ont noyé la seule qui comptait vraiment — le sol —
 > dans un cerveau trop petit pour tout traiter. »
-*Honnêteté à l'écran (petit carton) : « nuance : ennemis encodés au même endroit que le décor — l'effet de profondeur, lui, est net ».*
+*Honnêteté à l'écran (VÉRIFIÉ) : on a testé un encodage « propre » (canal ennemis séparé) → c'est ENCORE PIRE (30 %). Pas un bug d'encodage : c'est la DIMENSION. Plus d'entrées = plus dur à exploiter pour un petit cerveau qui apprend par évolution, et le signal utile (le sol) se noie. Caveat : vrai pour CE régime (petit réseau + évolution + budget fixe) ; un gros réseau par gradient pourrait exploiter l'info en plus.*
 > « L'intelligence, ici, ce n'est pas tout voir. C'est voir **ce qui compte**. »
 
 ### 5. Clôture (8:30–9:30)
