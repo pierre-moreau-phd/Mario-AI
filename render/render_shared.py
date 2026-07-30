@@ -4,9 +4,11 @@ ennemis partagés, vraies collisions. On voit les morts se produire SUR les mobs
 Usage : python -m render.render_shared [out.mp4] [stride]
 """
 from __future__ import annotations
-import sys, subprocess
+import sys, os, subprocess
 import numpy as np
 import pygame
+
+NO_HUD = bool(os.environ.get("MARIO_NOHUD"))   # clips « propres » pour les shorts
 from engine.levels import random_level
 from engine.race import Race, Racer
 from ai.policy import Policy
@@ -73,19 +75,20 @@ def render(out, stride=2):
         for (name, x, y, alive, won) in racers:
             _draw_ghost(surf, x, y, cam_x, name, alive)
 
-        _text(surf, "COURSE — niveau jamais vu", 24, 20, big)
-        panel = pygame.Surface((340, 150), pygame.SRCALPHA)
-        panel.fill((0, 0, 0, 130))
-        surf.blit(panel, (20, 80))
-        y0 = 90
-        for (name, x, y, alive, won) in racers:
-            col = tuple(VARIANTS[name]["color"])
-            pygame.draw.rect(surf, col, (32, y0, 22, 22))
-            pygame.draw.rect(surf, (0, 0, 0), (32, y0, 22, 22), 1)
-            tag = "  - FINI !" if won else ("" if alive else "  - mort")
-            _text(surf, LABELS[name] + tag, 62, y0 - 1, small,
-                  (140, 140, 140) if (not alive and not won) else (255, 255, 255))
-            y0 += 32
+        if not NO_HUD:
+            _text(surf, "COURSE — niveau jamais vu", 24, 20, big)
+            panel = pygame.Surface((340, 150), pygame.SRCALPHA)
+            panel.fill((0, 0, 0, 130))
+            surf.blit(panel, (20, 80))
+            y0 = 90
+            for (name, x, y, alive, won) in racers:
+                col = tuple(VARIANTS[name]["color"])
+                pygame.draw.rect(surf, col, (32, y0, 22, 22))
+                pygame.draw.rect(surf, (0, 0, 0), (32, y0, 22, 22), 1)
+                tag = "  - FINI !" if won else ("" if alive else "  - mort")
+                _text(surf, LABELS[name] + tag, 62, y0 - 1, small,
+                      (140, 140, 140) if (not alive and not won) else (255, 255, 255))
+                y0 += 32
         proc.stdin.write(pygame.image.tostring(surf, "RGB"))
 
     for _ in range(FPS):
