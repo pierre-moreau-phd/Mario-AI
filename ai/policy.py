@@ -59,3 +59,10 @@ class Policy:
     def load(cls, path: str) -> "Policy":
         d = np.load(path)
         return cls(d["w1"], d["b1"], d["w2"], d["b2"])
+
+
+# --- décodage d'action : le réseau a 3 sorties [gauche, droite, saut] ---
+# L'IA pilote VRAIMENT son déplacement (plus d'auto-avance).
+def action(out):
+    """out (3 valeurs) -> (move_right, jump, move_left) pour Game.step()."""
+    return out[1] > 0, out[2] > 0, out[0] > 0

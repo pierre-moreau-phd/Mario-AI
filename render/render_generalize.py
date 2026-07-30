@@ -10,7 +10,7 @@ import numpy as np
 import pygame
 from engine.game import Game, PLAYER_W, PLAYER_H
 from engine.levels import random_level
-from ai.policy import Policy
+from ai.policy import Policy, action
 from train import VARIANTS, GEOM
 from render.render_race import (_draw_world, _draw_ghost, _text,
                                 SCALE, SCREEN_W, SCREEN_H, FPS, LABELS)
@@ -31,7 +31,7 @@ def _rollout(pol, name, lv):
     traj = []
     while True:
         traj.append((g.x, g.y))
-        done = g.step(*((pol.forward(g.sense(**sk)) > 0)[:2]))
+        done = g.step(*action(pol.forward(g.sense(**sk))))
         if done:
             traj.append((g.x, g.y))
             break

@@ -27,7 +27,7 @@ def train_one(cfg, ga_seed):
     sk = dict(**cfg, **GEOM)
     rng = np.random.default_rng(ga_seed)
     n_in = Game(random_level(0)).obs_size(**sk)
-    pop = [Policy.random(rng, n_in, N_HID, 2) for _ in range(POP)]
+    pop = [Policy.random(rng, n_in, N_HID, 3) for _ in range(POP)]
     val, best, best_val = _levels(VAL_SEEDS), None, -1.0
     for _ in range(GEN):
         tl = _levels(rng.integers(0, TRAIN_POOL, size=K_TRAIN))

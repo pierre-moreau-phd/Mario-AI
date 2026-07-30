@@ -12,7 +12,7 @@ import json, os
 import numpy as np
 from engine.game import Game
 from engine.levels import random_level
-from ai.policy import Policy
+from ai.policy import Policy, action
 from train import VARIANTS, GEOM, N_HID
 
 RUNS = "runs"
@@ -33,7 +33,7 @@ def _levels(seeds):
 
 def _play(pol, sense_kw, lv):
     g = Game(lv, max_frames=MAX_FRAMES)
-    while not g.step(*((pol.forward(g.sense(**sense_kw)) > 0)[:2])):
+    while not g.step(*action(pol.forward(g.sense(**sense_kw)))):
         pass
     return g
 
@@ -59,7 +59,7 @@ def train_variant(name, ga_seed, val_lv):
     sense_kw = dict(ahead=v["ahead"], see_enemies=v["see_enemies"], **GEOM)
     rng = np.random.default_rng(ga_seed)
     n_in = Game(random_level(0)).obs_size(ahead=v["ahead"], **GEOM)
-    pop = [Policy.random(rng, n_in, N_HID, 2) for _ in range(POP)]
+    pop = [Policy.random(rng, n_in, N_HID, 3) for _ in range(POP)]
     best_champ, best_val = None, -1.0
 
     for gen in range(GEN):

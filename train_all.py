@@ -12,7 +12,7 @@ from __future__ import annotations
 import sys, json, os
 import numpy as np
 from engine.game import Game
-from ai.policy import Policy
+from ai.policy import Policy, action
 from ai.evolve import EvoCfg, evolve
 from train import VARIANTS, GEOM, N_HID, LEVEL, MAX_FRAMES
 
@@ -26,7 +26,7 @@ def play(policy, sense_kw, record=False):
         if record:
             traj.append((g.x, g.y))
         out = policy.forward(g.sense(**sense_kw))
-        done = g.step(move_right=out[0] > 0, jump=out[1] > 0)
+        done = g.step(*action(out))
         if done:
             if record:
                 traj.append((g.x, g.y))
@@ -61,7 +61,7 @@ def train_variant(name, cfg, seed=0):
 
     print(f"=== {name} | vision ahead={v['ahead']} ennemis={v['see_enemies']} "
           f"| n_in={n_in} | pop={cfg.pop} gen={cfg.n_gen} ===", flush=True)
-    champ, hist = evolve(cfg, lambda: Policy.random(rng, n_in, N_HID, 2),
+    champ, hist = evolve(cfg, lambda: Policy.random(rng, n_in, N_HID, 3),
                          lambda p: play(p, sense_kw)["fitness"], rng, on_gen=on_gen)
 
     champ.save(os.path.join(RUNS, f"champion_{name}.npz"))

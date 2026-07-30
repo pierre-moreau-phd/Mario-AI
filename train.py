@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from engine.game import Game
 from engine.levels import level_1
-from ai.policy import Policy
+from ai.policy import Policy, action
 from ai.evolve import EvoCfg, evolve
 
 # --- les 4 variantes (axe perception) ---
@@ -35,7 +35,7 @@ def make_fitness(ahead, see_enemies):
         g = Game(LEVEL, max_frames=MAX_FRAMES)
         while True:
             out = policy.forward(g.sense(**sense_kw))
-            done = g.step(move_right=out[0] > 0, jump=out[1] > 0)
+            done = g.step(*action(out))
             if done:
                 break
         return g.fitness()
@@ -59,7 +59,7 @@ def run_variant(name, pop=60, n_gen=40, seed=0, hidden=N_HID):
     print(f"[{name}] vision ahead={v['ahead']} ennemis={v['see_enemies']} "
           f"| n_in={n_in} hid={hidden} | pop={pop} gen={n_gen}")
     cfg = EvoCfg(pop=pop, n_gen=n_gen)
-    champ, hist = evolve(cfg, lambda: Policy.random(rng, n_in, hidden, 2),
+    champ, hist = evolve(cfg, lambda: Policy.random(rng, n_in, hidden, 3),
                          fitness, rng, on_gen=log)
     best = hist[-1][0]
     print(f"[{name}] terminé — meilleur score {best:.0f} "

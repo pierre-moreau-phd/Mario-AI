@@ -11,6 +11,7 @@ import numpy as np
 from .game import (Game, TILE, GRAVITY, ACCEL, AIR_ACCEL, GROUND_FRICTION,
                    AIR_FRICTION, MAX_VX, JUMP_V, JUMP_CUT, MAX_FALL, STOMP_BOUNCE,
                    PLAYER_W, PLAYER_H, STALL_FRAMES, _aabb)
+from ai.policy import action
 
 
 class Racer:
@@ -49,13 +50,14 @@ class Race:
         g = self.g
         # perception depuis la position de CE racer (monde/ennemis partagés)
         g.x, g.y, g.vx, g.vy, g.on_ground = r.x, r.y, r.vx, r.vy, r.on_ground
-        out = r.policy.forward(g.sense(**r.sense_kw))
-        move_right, jump = out[0] > 0, out[1] > 0
-        # physique Mario (élan + saut variable)
+        move_right, jump, move_left = action(r.policy.forward(g.sense(**r.sense_kw)))
+        # physique Mario (élan + saut variable) — contrôle complet G/D
         accel = ACCEL if r.on_ground else AIR_ACCEL
         if move_right:
             r.vx += accel
-        else:
+        if move_left:
+            r.vx -= accel
+        if not (move_right or move_left):
             r.vx *= GROUND_FRICTION if r.on_ground else AIR_FRICTION
         r.vx = float(np.clip(r.vx, -MAX_VX, MAX_VX))
         if jump and r.on_ground:

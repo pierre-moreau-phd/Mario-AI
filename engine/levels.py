@@ -27,21 +27,27 @@ def _blocks(lv, c0, c1, row):
     lv.fill_solid(c0, c1, row, row, kind=3)                    # 3 = bloc « ? »
 
 
-def _staircase(lv, col0, steps):
+def _staircase(lv, col0, steps, kind=1):
     """Escalier ascendant (façon fin de 1-1)."""
     for i in range(steps):
-        lv.fill_solid(col0 + i, col0 + i, GROUND_TOP - 1 - i, GROUND_TOP - 1)
+        lv.fill_solid(col0 + i, col0 + i, GROUND_TOP - 1 - i, GROUND_TOP - 1, kind=kind)
+
+
+def _row(lv, c0, pattern, row):
+    """Rangée de blocs : pattern = liste de kinds (3=?, 4=brique)."""
+    for j, k in enumerate(pattern):
+        lv.fill_solid(c0 + j, c0 + j, row, row, kind=k)
 
 
 def level_1():
     W = 224
     lv = _base(W)
 
-    # début : 1er Goomba + blocs emblématiques (? isolé, rangée ?/briques, ? haut)
+    # début : 1er Goomba ; bloc ? isolé, rangée brique/?/brique/?/brique, ? haut
     lv.add_goomba(22)
-    _blocks(lv, 16, 16, GROUND_TOP - 4)          # ? isolé (le champignon caché)
-    _blocks(lv, 20, 24, GROUND_TOP - 4)          # rangée ?/brique/?/brique/?
-    _blocks(lv, 22, 22, GROUND_TOP - 8)          # ? haut (coins)
+    _row(lv, 16, [3], GROUND_TOP - 4)
+    _row(lv, 20, [4, 3, 4, 3, 4], GROUND_TOP - 4)
+    _row(lv, 22, [3], GROUND_TOP - 8)
 
     # 4 tuyaux croissants 2/3/4/4 (piranhas ; ils se rétractent quand on approche)
     _pipe(lv, 28, 2)
@@ -49,32 +55,32 @@ def level_1():
     t3 = _pipe(lv, 46, 4); lv.add_piranha(46, t3, offset=50)
     t4 = _pipe(lv, 57, 4); lv.add_piranha(57, t4, offset=100)
 
-    # paire de Goombas après les tuyaux, puis 1er trou
-    lv.add_goomba(66); lv.add_goomba(68)
+    # paire de Goombas après les tuyaux, puis 1er trou (espacé pour l'élan)
+    lv.add_goomba(62); lv.add_goomba(64)
     lv.carve(74, 76, GROUND_TOP, H - 1)
 
-    # section briques + Koopa
-    _blocks(lv, 82, 85, GROUND_TOP - 4)
-    lv.add_koopa(94)
-    lv.add_goomba(104)
+    # section briques (+ coin) + paire de Goombas + Koopa
+    _row(lv, 80, [4, 4, 3, 4], GROUND_TOP - 4)
+    lv.add_goomba(88); lv.add_goomba(90)
+    lv.add_koopa(100)
 
     # briques à deux niveaux + 2e trou
-    _blocks(lv, 100, 106, GROUND_TOP - 4)
-    _blocks(lv, 108, 110, GROUND_TOP - 8)
+    _row(lv, 104, [4, 4, 4, 4], GROUND_TOP - 4)
+    _row(lv, 106, [3, 4, 3], GROUND_TOP - 8)
     lv.carve(118, 120, GROUND_TOP, H - 1)
 
     # ligne droite + paire de Goombas + pyramide de briques (montée/descente)
     lv.add_goomba(130); lv.add_goomba(132)
     for i in range(4):
-        lv.fill_solid(150 + i, 150 + i, GROUND_TOP - 1 - i, GROUND_TOP - 1)   # marches terrain
+        lv.fill_solid(148 + i, 148 + i, GROUND_TOP - 1 - i, GROUND_TOP - 1, kind=4)
     for i in range(4):
-        lv.fill_solid(154 + i, 154 + i, GROUND_TOP - 1 - (3 - i), GROUND_TOP - 1)
-    lv.add_goomba(172)
+        lv.fill_solid(152 + i, 152 + i, GROUND_TOP - 1 - (3 - i), GROUND_TOP - 1, kind=4)
+    lv.add_goomba(170)
 
-    # 3e trou court + escalier final montant vers le mât d'arrivée
-    lv.carve(184, 185, GROUND_TOP, H - 1)
-    _staircase(lv, 200, 8)
-    lv.flag_col = 222
+    # 3e trou court + escalier final (briques) montant vers le mât d'arrivée
+    lv.carve(182, 183, GROUND_TOP, H - 1)
+    _staircase(lv, 198, 8, kind=4)
+    lv.flag_col = 220
     return lv
 
 

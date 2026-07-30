@@ -29,9 +29,11 @@ def _scaled(folder, idx, w, h):
 
 
 def tile(kind, top, size):
-    """kind: 1 sol · 2 tuyau · 3 bloc. top = pas de solide au-dessus."""
+    """kind: 1 sol · 2 tuyau · 3 bloc ? · 4 brique. top = pas de solide au-dessus."""
     if kind == 3:
-        idx = 10
+        idx = 10          # bloc « ? » doré
+    elif kind == 4:
+        idx = 26          # brique / caisse
     elif kind == 2:
         idx = 17 if top else 37
     else:
