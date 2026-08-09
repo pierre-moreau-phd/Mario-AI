@@ -40,6 +40,7 @@ def rollout(act_fn, env=None, world=1, stage=1, max_decisions=600, skip=4,
     obs = _reset(env)
     frames, info = [], {}
     x_max, s, d = 0, 0, 0
+    score_max, pw_max = 0, 0
     for d in range(max_decisions):
         ram = env.unwrapped.ram
         a = act_fn(obs, info, ram)
@@ -55,11 +56,14 @@ def rollout(act_fn, env=None, world=1, stage=1, max_decisions=600, skip=4,
             x_max, s = x, 0
         else:
             s += 1
+        score_max = max(score_max, int(info.get("score", 0)))   # kills + pièces
+        pw_max = max(pw_max, int(info.get("powerup_level", 0)))  # champignon/fleur
         if done or info.get("flag_get") or s > stall:
             break
     if own:
         env.close()
-    res = dict(x_max=int(x_max), flag=bool(info.get("flag_get", False)), decisions=d)
+    res = dict(x_max=int(x_max), flag=bool(info.get("flag_get", False)),
+               score=score_max, powerup=pw_max, decisions=d)
     if capture:
         res["frames"] = frames
     return res

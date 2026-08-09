@@ -16,11 +16,12 @@ def scripted(obs, info, ram):
     return 4
 
 
-def render(act_fn, out, world=1, stage=1, max_steps=1600, scale=3):
-    res = rollout(act_fn, world=world, stage=stage, max_steps=max_steps, capture=True)
+def render(act_fn, out, world=1, stage=1, max_decisions=600, skip=4, scale=3):
+    res = rollout(act_fn, world=world, stage=stage, max_decisions=max_decisions,
+                  skip=skip, capture=True)
     frames = res["frames"]
     h, w = frames[0].shape[:2]
-    print(f"joué : x_max={res['x_max']} flag={res['flag']} steps={res['steps']} "
+    print(f"joué : x_max={res['x_max']} flag={res['flag']} decisions={res['decisions']} "
           f"| {len(frames)} frames {w}x{h}", flush=True)
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",

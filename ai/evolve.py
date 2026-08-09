@@ -21,13 +21,19 @@ class EvoCfg:
     hof_size: int = 8
 
 
-def evolve(cfg: EvoCfg, make_policy, fitness_fn, rng, on_gen=None):
+def evolve(cfg: EvoCfg, make_policy, fitness_fn, rng, on_gen=None, init_pop=None):
     """make_policy() -> Policy ; fitness_fn(Policy) -> float.
 
     on_gen(gen, best_score, mean_score, best_policy) : callback de log optionnel.
+    init_pop : population initiale (warm-start) ; complétée/tronquée à cfg.pop.
     Retourne (champion, history) avec history = liste de (best, mean).
     """
-    pop = [make_policy() for _ in range(cfg.pop)]
+    if init_pop:
+        pop = list(init_pop)[:cfg.pop]
+        while len(pop) < cfg.pop:
+            pop.append(make_policy())
+    else:
+        pop = [make_policy() for _ in range(cfg.pop)]
     n_elite = max(2, int(cfg.pop * cfg.elite_frac))
     hof: list[tuple[float, Policy]] = []       # (score, policy)
     champion = None
