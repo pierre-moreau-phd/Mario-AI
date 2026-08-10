@@ -4,15 +4,34 @@ Des IA apprennent à jouer à un platformer (recréation fidèle de World 1-1, *
 primitives / assets libres — aucun asset Nintendo**) par **neuroévolution**, avec
 une seule variable : **la portée de vision**. Épisode de la série IA × jeu vidéo.
 
-## État (2026-07-25) — ⏸️ en pause avant montage
-Code, expériences et **2 vidéos-preuve** faits. Il ne reste que le **montage narré**,
-en pause en attendant la voix off (PC GPU à rallumer).
-👉 **Reprise** : tout est décrit dans [`montage/README.md`](montage/README.md).
-- ✅ Moteur (physique Mario + Goomba / Koopa+carapace / Piranha) · **World 1-1 recréé**
-- ✅ Neuroévolution · thèse chiffrée (voir ci-dessous)
-- ✅ Preuves : `runs/act1_learn.mp4`, `runs/generalize.mp4` (skin **Kenney CC0**)
-- ✅ Script + narration au format studio (`SCRIPT.md`, `montage/`)
-- ⏸️ Montage long ~10 min + 2 shorts — attend la voix off
+## État (2026-08-09) — ⏸️ EN PAUSE (pivot vers le VRAI Mario)
+
+**Deux étages dans ce repo :**
+
+**A) `emu/` — le VRAI Mario (émulateur `gym-super-mario-bros`) ← direction actuelle.**
+Pierre a demandé l'authenticité (le Mario maison butait : auto-avance, tracé
+approximatif, trop facile). Le vrai jeu règle tout : 1-1 au pixel près, vraies
+commandes, vraie difficulté. **Validé** :
+- ✅ Émulateur fonctionne (`emu/marioenv.py`) · observation = grille de tuiles lue
+  en RAM façon MarI/O, **vérifiée à l'image** (`emu/obs.py`, `emu/verify_obs.py`).
+- ✅ Neuroévolution sur le vrai 1-1 (`emu/train_mario.py`) : **vrai arc
+  d'apprentissage** (random meurt ~5 % → warm-start + fitness enrichie
+  [distance + kills/pièces + power-ups] → **x≈2011 / ~64 %**, ~9 ennemis tués).
+- ✅ Capture du vrai jeu en MP4 (`emu/render_mario.py`) → `runs/mario_champ.mp4`.
+- ⏸️ **PAUSE** : finir le 1-1 à 100 % par neuroévolution demande beaucoup de
+  générations (mur double-Goomba + trou vers x≈1509) → **risque de faire traîner
+  la vidéo** (préoccupation Pierre). Le champion (`runs/mario_champ.npz`) est
+  checkpointé à chaque génération ; relancer `python -m emu.train_mario 60 200`
+  (warm-start auto) le pousse plus loin.
+- **Décision ouverte à la reprise** : (a) plus de calcul pour finir 1-1, ou
+  (b) accepter un run partiel (~64 %) comme matière vidéo, ou (c) revoir l'angle.
+- ⚠️ Émulateur = mono-joueur → **plus de nuée multi-agents** ; visuels =
+  playthroughs solo + arc d'apprentissage (style Code Bullet / MarI/O).
+
+**B) `engine/` + `montage/` — l'ancien Mario MAISON (legacy, conservé).**
+Moteur maison + expériences de perception + clips + script/voix. La **thèse**
+(sweet-spot de perception) et le **pipeline de montage** (studio, voix XTTS
+réparée) restent réutilisables. Détail montage : [`montage/README.md`](montage/README.md).
 
 ## Ce que montre l'expérience
 - **Sur le niveau appris (1-1)** : la vision ne sert à rien — la quasi-aveugle

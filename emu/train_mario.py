@@ -58,6 +58,7 @@ def main():
 
     def log(g, best, mean, champ):
         _, r = evaluate(champ, env)
+        champ.save(CKPT)                    # checkpoint à chaque génération (pas de perte si on coupe)
         print(f"gen {g:3d}  best={best:7.0f}  mean={mean:7.0f}  |  champion "
               f"x={r['x_max']} score={r['score']} pw={r['powerup']} flag={r['flag']}", flush=True)
 
