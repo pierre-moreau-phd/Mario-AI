@@ -1,62 +1,80 @@
-# Mario-AI — « Jusqu'où faut-il voir pour jouer à Mario ? »
+# Mario-AI — « Une IA apprend à finir Mario »
 
-Des IA apprennent à jouer à un platformer (recréation fidèle de World 1-1, **nos
-primitives / assets libres — aucun asset Nintendo**) par **neuroévolution**, avec
-une seule variable : **la portée de vision**. Épisode de la série IA × jeu vidéo.
+Une IA apprend à terminer **World 1-1** de Super Mario Bros à partir des seuls
+pixels de l'écran, par apprentissage par renforcement (**PPO**). Épisode de la
+série IA × jeu vidéo.
 
-## État (2026-08-09) — ⏸️ EN PAUSE (pivot vers le VRAI Mario)
+## État (2026-08-27) — ✅ L'IA FINIT LE NIVEAU
 
-**Deux étages dans ce repo :**
+Entraînement arrêté à **1,27 M steps** (~20 min sur MPS) :
 
-**A) `emu/` — le VRAI Mario (émulateur `gym-super-mario-bros`) ← direction actuelle.**
-Pierre a demandé l'authenticité (le Mario maison butait : auto-avance, tracé
-approximatif, trop facile). Le vrai jeu règle tout : 1-1 au pixel près, vraies
-commandes, vraie difficulté. **Validé** :
-- ✅ Émulateur fonctionne (`emu/marioenv.py`) · observation = grille de tuiles lue
-  en RAM façon MarI/O, **vérifiée à l'image** (`emu/obs.py`, `emu/verify_obs.py`).
-- ✅ Neuroévolution sur le vrai 1-1 (`emu/train_mario.py`) : **vrai arc
-  d'apprentissage** (random meurt ~5 % → warm-start + fitness enrichie
-  [distance + kills/pièces + power-ups] → **x≈2011 / ~64 %**, ~9 ennemis tués).
-- ✅ Capture du vrai jeu en MP4 (`emu/render_mario.py`) → `runs/mario_champ.mp4`.
-- ⏸️ **PAUSE** : finir le 1-1 à 100 % par neuroévolution demande beaucoup de
-  générations (mur double-Goomba + trou vers x≈1509) → **risque de faire traîner
-  la vidéo** (préoccupation Pierre). Le champion (`runs/mario_champ.npz`) est
-  checkpointé à chaque génération ; relancer `python -m emu.train_mario 60 200`
-  (warm-start auto) le pousse plus loin.
-- **Décision ouverte à la reprise** : (a) plus de calcul pour finir 1-1, ou
-  (b) accepter un run partiel (~64 %) comme matière vidéo, ou (c) revoir l'angle.
-- ⚠️ Émulateur = mono-joueur → **plus de nuée multi-agents** ; visuels =
-  playthroughs solo + arc d'apprentissage (style Code Bullet / MarI/O).
+| étape | parties jouées | résultat au rejeu (5 parties) |
+|---|---:|---|
+| politique non entraînée | 0 | meurt à 21 % du niveau |
+| 100 k → 400 k steps | 680 → 3 300 | **le mur** : ~30 % du niveau, 0 drapeau sur 5 |
+| 500 k | 3 800 | franchit le mur, cale plus loin |
+| 600 k | 4 200 | **1 drapeau sur 5** |
+| 700 k | 4 700 | **5 sur 5** |
+| 800 k | 5 000 | **rechute : 3 sur 5** |
+| 1,3 M | 6 900 | 5 sur 5, niveau fini en **18 s** |
 
-**B) `engine/` + `montage/` — l'ancien Mario MAISON (legacy, conservé).**
-Moteur maison + expériences de perception + clips + script/voix. La **thèse**
-(sweet-spot de perception) et le **pipeline de montage** (studio, voix XTTS
-réparée) restent réutilisables. Détail montage : [`montage/README.md`](montage/README.md).
+Le premier drapeau tombe dès **66 k steps**, mais par exploration : cette
+politique-là ne sait pas le refaire (0 réussite sur 40 graines). La maîtrise
+reproductible commence au checkpoint 700 k.
 
-## Ce que montre l'expérience
-- **Sur le niveau appris (1-1)** : la vision ne sert à rien — la quasi-aveugle
-  (2 cases) maîtrise le niveau **la première**, celle qui voit le plus **en dernier**
-  (plus d'entrées = évolution plus lente).
-- **Sur des niveaux jamais vus** (domaine randomisé, 3 graines) : la **profondeur
-  de vision du terrain** décide la généralisation — 2 → 27 %, 5 → 44 %, 8 → 71 %
-  de niveaux inédits franchis.
-- **Twist** : donner *en plus* la vue des ennemis **dégrade** (43 % vs 71 %) —
-  trop d'info noie un petit cerveau. *(À nuancer : ennemis encodés dans la même
-  grille que le décor.)*
+Récompense : **avancer, plus une prime au drapeau**. Rien pour tuer un ennemi,
+rien pour un power-up — elle écrase quand même 5 ennemis par partie, parce que
+c'est le chemin.
 
 ## Structure
-- `engine/` — moteur (physique Mario : élan, saut variable, stomp) + entités
-  typées (Goomba, Koopa + carapace, Piranha) + niveaux (`level_1`, `random_level`).
-- `ai/` — neuroévolution numpy pur : `policy.py` (MLP), `evolve.py` (GA élite + hall-of-fame).
-- `train.py` — entraîne une variante sur 1-1 · `train_all.py` — les 4 + trajectoires/gén.
-- `train_general.py` — expérience domaine randomisé (généralisation).
-- `eval_generalization.py` — test des champions sur niveaux inédits.
-- `render/` — rendu multi-fantômes (Act 1 apprentissage, Act 2 généralisation).
+
+**`rl/` — le stack actuel** (PPO sur le vrai jeu émulé)
+- `env.py` — 7 actions, frame-skip 4 avec max sur 2 frames (anti-flicker NES),
+  gris 84×84, reward native/10 + prime au drapeau. `frame_hook` = capture de
+  chaque frame émulée pour un rendu fluide.
+- `train.py` — PPO CnnPolicy, 12 envs parallèles, checkpoints tous les 100 k.
+- `play.py` — rejoue un modèle et le filme (60 fps, vitesse réelle).
+- `arc.py` — rejoue tous les checkpoints sur N graines → stats + un clip par étape.
+
+**`montage/build_ppo.py`** — le short 9:16 (60 s, sans voix, musique `studio`).
+
+**Legacy conservé** (thèse « portée de vision » abandonnée, cf historique git) :
+`engine/` + `ai/` + `train*.py` + `render/` (Mario maison, neuroévolution) et
+`emu/` (neuroévolution sur l'émulateur, plafonnait à 64 % du niveau).
 
 ## Lancer
+
 ```bash
-SDL_VIDEODRIVER=dummy python smoke_test.py          # sanity : un agent scripté finit 1-1
-python train_all.py 60 60                            # entraîne les 4 variantes sur 1-1
-python train_general.py                              # expérience généralisation
-python -m render.render_generalize                   # rend le plan Act 2
+python -m rl.train --steps 1300000 --envs 12 --device mps --name v1   # entraîner
+python -m rl.play runs/ppo/v1/ckpt_1299948_steps.zip --out partie.mp4 # filmer
+python -m rl.arc runs/ppo/v1 --episodes 5                             # l'arc complet
+python montage/build_ppo.py                                           # le montage
 ```
+
+⚡ **Toujours `--device mps`** : 893 fps contre 172 en CPU sur M4 Max (le goulot
+est le réseau, pas l'émulateur). 5 M steps passent d'une nuit à 1 h 45.
+
+## Pièges rencontrés (ne pas les refaire)
+
+- **`PPO.load` restaure la graine enregistrée à l'entraînement.** L'émulateur NES
+  étant déterministe, N évaluations « différentes » rejouent alors exactement la
+  même partie (symptôme : moyenne == max partout). → `model.set_random_seed()`
+  par partie, sinon les mesures ne veulent rien dire.
+- **`nes_py` réécrit le même buffer numpy à chaque frame.** Sans `.copy()`, la
+  vidéo entière est figée sur une seule image.
+- **`ffmpeg -ss` cale sur une image-clé antérieure** : un segment peut contenir
+  plus d'images que demandé. Garder les *dernières* pour finir sur l'événement.
+- **L'épisode se termine à l'instant du contact**, avant l'animation de mort :
+  figer sur la dernière image d'un échec donne l'illusion que Mario traverse les
+  ennemis. → fondu au noir (`fade=True` dans `build_ppo.py`).
+
+## Publication
+
+`runs/publish/` contient les mp4 (TikTok + YouTube Shorts, −14,4 LUFS), les
+miniatures, les métadonnées et `PUBLISH.md` (titre, description, commentaire à
+épingler, et la **table chiffre → source** de chaque affirmation de la vidéo).
+
+⚠️ **Droits** : contrairement aux épisodes précédents (moteurs maison), cette
+vidéo montre le **vrai jeu émulé**, ROM Nintendo. Revendication Content ID
+probable sur YouTube → publier d'abord en **non répertorié**, la revendication
+n'apparaissant qu'après l'upload. Détails dans `runs/publish/PUBLISH.md`.

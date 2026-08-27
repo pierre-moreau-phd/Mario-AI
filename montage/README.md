@@ -1,4 +1,18 @@
-# Montage — état & reprise
+# Montage
+
+> **⚠️ À JOUR (2026-08-27) : le montage de l'épisode est `montage/build_ppo.py`**
+> — short 9:16 de 60 s, **sans voix** (texte + musique `studio`), monté sur les
+> clips d'arc PPO (`runs/ppo/v1/arc/`). Sortie : `runs/mario_ppo_short.mp4`,
+> package de publication dans `runs/publish/`.
+>
+> Tout ce qui suit concerne l'**ancien montage** (thèse « portée de vision »,
+> moteur maison, `build_cut.py` / `build_short.py` / `build_long.py`) et n'est
+> conservé que pour le pipeline **voix XTTS**, réutilisable si on refait une
+> version parlée. Cf `README.md` à la racine.
+
+---
+
+## (legacy) État & reprise
 
 **Statut : EN PAUSE, en attente de la voix off** (PC GPU à rallumer, ou TTS local à
 réparer). Tout le reste est prêt.
