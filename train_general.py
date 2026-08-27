@@ -21,7 +21,7 @@ K_TRAIN = 6                      # niveaux frais échantillonnés à CHAQUE gén
 MUT_RATE, MUT_SIGMA = 0.12, 0.25
 MAX_FRAMES = 1600
 
-GA_SEEDS = [0, 1, 2]                              # 3 entraînements / variante
+GA_SEEDS = [0, 1, 2, 3, 4, 5]                     # 6 entraînements / variante (robustesse)
 VAL_SEEDS = [200000, 200001, 200002, 200003, 200004]
 TEST_SEEDS = list(range(500000, 500040))          # 40 niveaux jamais vus
 TRAIN_POOL = 100000                               # plage de tirage des niveaux d'entraînement

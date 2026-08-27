@@ -1,0 +1,137 @@
+[
+  {
+    "checkpoint": "ckpt_99996_steps",
+    "steps": 99996,
+    "x_moyen": 956.8,
+    "x_max": 1435,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_99996_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_199992_steps",
+    "steps": 199992,
+    "x_moyen": 933.8,
+    "x_max": 1433,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_199992_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_299988_steps",
+    "steps": 299988,
+    "x_moyen": 963.0,
+    "x_max": 1797,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_299988_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_399984_steps",
+    "steps": 399984,
+    "x_moyen": 962.2,
+    "x_max": 1793,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_399984_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_499980_steps",
+    "steps": 499980,
+    "x_moyen": 1967.0,
+    "x_max": 2767,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_499980_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_599976_steps",
+    "steps": 599976,
+    "x_moyen": 2143.2,
+    "x_max": 3161,
+    "drapeaux": 1,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_599976_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_699972_steps",
+    "steps": 699972,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_699972_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_799968_steps",
+    "steps": 799968,
+    "x_moyen": 2695.8,
+    "x_max": 3161,
+    "drapeaux": 3,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_799968_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_899964_steps",
+    "steps": 899964,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_899964_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_999960_steps",
+    "steps": 999960,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_999960_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_1099956_steps",
+    "steps": 1099956,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_1099956_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_1199952_steps",
+    "steps": 1199952,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_1199952_steps.mp4"
+  },
+  {
+    "checkpoint": "ckpt_1299948_steps",
+    "steps": 1299948,
+    "x_moyen": 3161.0,
+    "x_max": 3161,
+    "drapeaux": 5,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/ckpt_1299948_steps.mp4"
+  },
+  {
+    "checkpoint": "first_flag",
+    "steps": 0,
+    "x_moyen": 1139.0,
+    "x_max": 1776,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/first_flag.mp4"
+  },
+  {
+    "checkpoint": "best",
+    "steps": 0,
+    "x_moyen": 1139.0,
+    "x_max": 1776,
+    "drapeaux": 0,
+    "episodes": 5,
+    "clip": "runs/ppo/v1/arc/best.mp4"
+  }
+]

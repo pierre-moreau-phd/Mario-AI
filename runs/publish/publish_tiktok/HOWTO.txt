@@ -1,0 +1,12 @@
+Bundle TikTok prêt-à-poster
+===========================
+
+1. Ouvre l'app TikTok → « + » → importe : mario_tiktok.mp4
+2. Colle le contenu de caption.txt dans la légende.
+3. Hashtags (6) : ##IA ##intelligenceartificielle ##mario ##jeuvideo ##retrogaming ##machinelearning
+4. Publie maintenant, ou « Programmer » puis règle la date/heure.
+5. Réponds aux premiers commentaires (la 1re heure prime sur l'horaire).
+
+Note : la publication publique 100% automatique nécessite l'audit de
+l'app TikTok (Content Posting API). Tant qu'il n'est pas passé, ce
+bundle + le planificateur natif de l'app sont le chemin le plus rapide.
