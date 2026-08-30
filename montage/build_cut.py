@@ -10,7 +10,7 @@ import sys, os, subprocess
 import numpy as np
 import pygame
 
-sys.path.insert(0, os.path.expanduser("~/Projets/tiktok-ia-playbook"))
+sys.path.insert(0, os.path.expanduser("~/Projets/videos/tiktok-ia-playbook"))
 try:
     from studio import music as studio_music
 except Exception:

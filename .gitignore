@@ -6,7 +6,6 @@ __pycache__/
 # sorties générées (récursif : runs/ a des sous-dossiers ppo/, publish/, arc/)
 runs/**/*.mp4
 runs/**/*.log
-runs/**/*.png
 runs/**/*.wav
 runs/*.mp4
 runs/*.log
@@ -17,3 +16,12 @@ runs/voice/
 assets/*.zip
 assets/kenney/Tiled/
 assets/kenney/Construct 3/
+
+# --- regles communes aux projets video ---
+# Python
+.venv/
+venv/
+
+# macOS
+
+# sorties generees (rendus, audio, logs) — ni les modeles ni les figures
