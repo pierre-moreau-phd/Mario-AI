@@ -1,80 +1,80 @@
-# Mario-AI — « Une IA apprend à finir Mario »
+# Mario-AI — une IA apprend à finir Mario
 
-Une IA apprend à terminer **World 1-1** de Super Mario Bros à partir des seuls
-pixels de l'écran, par apprentissage par renforcement (**PPO**). Épisode de la
-série IA × jeu vidéo.
+Un agent d'apprentissage par renforcement (PPO) apprend à terminer le niveau 1-1
+de *Super Mario Bros.* en ne voyant que les pixels de l'écran.
 
-## État (2026-08-27) — ✅ L'IA FINIT LE NIVEAU
+![Mario, piloté par l'agent PPO entraîné, traverse le niveau 1-1 : il saute un trou, passe les Goomba et écrase un Koopa](docs/demo.gif)
 
-Entraînement arrêté à **1,27 M steps** (~20 min sur MPS) :
+## Ce que ça fait
 
-| étape | parties jouées | résultat au rejeu (5 parties) |
-|---|---:|---|
-| politique non entraînée | 0 | meurt à 21 % du niveau |
-| 100 k → 400 k steps | 680 → 3 300 | **le mur** : ~30 % du niveau, 0 drapeau sur 5 |
-| 500 k | 3 800 | franchit le mur, cale plus loin |
-| 600 k | 4 200 | **1 drapeau sur 5** |
-| 700 k | 4 700 | **5 sur 5** |
-| 800 k | 5 000 | **rechute : 3 sur 5** |
-| 1,3 M | 6 900 | 5 sur 5, niveau fini en **18 s** |
+- **Entrée** : l'image du jeu, réduite en 84×84 niveaux de gris (4 images
+  empilées). **Sortie** : une des 7 combinaisons de touches de la manette.
+- **Récompense** : avancer vers la droite, plus une prime au drapeau. Rien pour
+  les ennemis ni pour les bonus.
+- **Entraînement** : PPO avec un réseau convolutif (Stable-Baselines3),
+  12 émulateurs en parallèle, 1,3 M steps (~6 900 parties), une vingtaine de
+  minutes sur GPU Apple (MPS).
 
-Le premier drapeau tombe dès **66 k steps**, mais par exploration : cette
-politique-là ne sait pas le refaire (0 réussite sur 40 graines). La maîtrise
-reproductible commence au checkpoint 700 k.
+## Résultat
 
-Récompense : **avancer, plus une prime au drapeau**. Rien pour tuer un ennemi,
-rien pour un power-up — elle écrase quand même 5 ennemis par partie, parce que
-c'est le chemin.
+Chaque checkpoint est rejoué sur 5 parties (`rl/arc.py`, mesures dans
+[`runs/ppo/v1/arc/arc.json`](runs/ppo/v1/arc/arc.json)) :
 
-## Structure
+| checkpoint | drapeaux au rejeu |
+|---|---|
+| 100 k → 400 k steps | 0 / 5 — bloque à ~30 % du niveau |
+| 500 k | 0 / 5 — passe cet obstacle, cale plus loin |
+| 600 k | 1 / 5 |
+| 700 k | 5 / 5 |
+| 800 k | 3 / 5 — rechute |
+| 900 k → 1,3 M | **5 / 5 à chaque checkpoint** |
 
-**`rl/` — le stack actuel** (PPO sur le vrai jeu émulé)
-- `env.py` — 7 actions, frame-skip 4 avec max sur 2 frames (anti-flicker NES),
-  gris 84×84, reward native/10 + prime au drapeau. `frame_hook` = capture de
-  chaque frame émulée pour un rendu fluide.
-- `train.py` — PPO CnnPolicy, 12 envs parallèles, checkpoints tous les 100 k.
-- `play.py` — rejoue un modèle et le filme (60 fps, vitesse réelle).
-- `arc.py` — rejoue tous les checkpoints sur N graines → stats + un clip par étape.
-
-**`montage/build_ppo.py`** — le short 9:16 (60 s, sans voix, musique `studio`).
-
-**Legacy conservé** (thèse « portée de vision » abandonnée, cf historique git) :
-`engine/` + `ai/` + `train*.py` + `render/` (Mario maison, neuroévolution) et
-`emu/` (neuroévolution sur l'émulateur, plafonnait à 64 % du niveau).
+Le dernier checkpoint termine le niveau en 18 secondes de jeu. Détails et pièges
+rencontrés : [`docs/journal.md`](docs/journal.md).
 
 ## Lancer
 
+Testé avec Python 3.13 ; `ffmpeg` est nécessaire pour filmer les parties.
+
 ```bash
-python -m rl.train --steps 1300000 --envs 12 --device mps --name v1   # entraîner
-python -m rl.play runs/ppo/v1/ckpt_1299948_steps.zip --out partie.mp4 # filmer
-python -m rl.arc runs/ppo/v1 --episodes 5                             # l'arc complet
-python montage/build_ppo.py                                           # le montage
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m rl.train --steps 1300000 --envs 12 --device mps --name v1   # entraîner (cuda ou cpu ailleurs)
+python -m rl.arc runs/ppo/v1 --episodes 5                             # rejouer chaque checkpoint
+python -m rl.play runs/ppo/v1/final.zip --out partie.mp4              # filmer une partie
 ```
 
-⚡ **Toujours `--device mps`** : 893 fps contre 172 en CPU sur M4 Max (le goulot
-est le réseau, pas l'émulateur). 5 M steps passent d'une nuit à 1 h 45.
+Les modèles entraînés ne sont pas versionnés : `rl.train` les écrit dans
+`runs/ppo/<nom>/`. Le moteur maison se vérifie avec `python smoke_test.py`
+(un agent scripté termine le niveau recréé).
 
-## Pièges rencontrés (ne pas les refaire)
+## Structure
 
-- **`PPO.load` restaure la graine enregistrée à l'entraînement.** L'émulateur NES
-  étant déterministe, N évaluations « différentes » rejouent alors exactement la
-  même partie (symptôme : moyenne == max partout). → `model.set_random_seed()`
-  par partie, sinon les mesures ne veulent rien dire.
-- **`nes_py` réécrit le même buffer numpy à chaque frame.** Sans `.copy()`, la
-  vidéo entière est figée sur une seule image.
-- **`ffmpeg -ss` cale sur une image-clé antérieure** : un segment peut contenir
-  plus d'images que demandé. Garder les *dernières* pour finir sur l'événement.
-- **L'épisode se termine à l'instant du contact**, avant l'animation de mort :
-  figer sur la dernière image d'un échec donne l'illusion que Mario traverse les
-  ennemis. → fondu au noir (`fade=True` dans `build_ppo.py`).
+- `rl/` — partie principale : environnement (`env.py` : saut de 4 images avec
+  anti-clignotement, observation 84×84, récompense), entraînement PPO
+  (`train.py`), rejeu et vidéos (`arc.py`, `play.py`).
+- `engine/`, `ai/`, `render/`, `train*.py` — première version : niveau 1-1
+  recréé dans un moteur maison (pygame), IA par neuro-évolution.
+- `emu/` — neuro-évolution sur l'émulateur (plafonnait à 64 % du niveau, d'où
+  le passage à PPO).
+- `montage/` — scripts de montage des vidéos.
+- `runs/` — résultats légers (évaluations, champions de la neuro-évolution).
 
-## Publication
+## Technologies
 
-`runs/publish/` contient les mp4 (TikTok + YouTube Shorts, −14,4 LUFS), les
-miniatures, les métadonnées et `PUBLISH.md` (titre, description, commentaire à
-épingler, et la **table chiffre → source** de chaque affirmation de la vidéo).
+Python · PyTorch · Stable-Baselines3 (PPO) · Gymnasium · gym-super-mario-bros /
+nes-py (émulateur NES) · OpenCV · pygame · ffmpeg
 
-⚠️ **Droits** : contrairement aux épisodes précédents (moteurs maison), cette
-vidéo montre le **vrai jeu émulé**, ROM Nintendo. Revendication Content ID
-probable sur YouTube → publier d'abord en **non répertorié**, la revendication
-n'apparaissant qu'après l'upload. Détails dans `runs/publish/PUBLISH.md`.
+## Crédits
+
+- *Super Mario Bros.* est une marque et une œuvre de Nintendo. Ce projet n'est
+  ni affilié à Nintendo ni approuvé par Nintendo. La démo montre le jeu original
+  via l'émulateur du paquet `gym-super-mario-bros` ; aucune ROM n'est incluse
+  dans ce dépôt.
+- Moteur maison : tuiles [Kenney — Pixel Platformer](https://kenney.nl/assets/pixel-platformer),
+  licence CC0 1.0. Voir [`CREDITS.md`](CREDITS.md).
+
+---
+
+Projet de Pierre Moreau — https://pierre-moreau-phd.github.io/CV/

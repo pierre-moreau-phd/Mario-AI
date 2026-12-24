@@ -1,0 +1,10 @@
+# Partie principale : PPO sur le vrai jeu (rl/)
+gym-super-mario-bros>=9.1   # émulateur NES (nes-py) + environnements Gymnasium
+nes-py>=9.0
+gymnasium>=1.2
+stable-baselines3>=2.7
+torch>=2.8
+opencv-python
+numpy
+# Moteur maison (engine/, ai/, render/) et montage
+pygame
