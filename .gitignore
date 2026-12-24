@@ -17,14 +17,9 @@ assets/*.zip
 assets/kenney/Tiled/
 assets/kenney/Construct 3/
 
-# --- regles communes aux projets video ---
 # Python
 .venv/
 venv/
 
-# macOS
-
-# sorties generees (rendus, audio, logs) — ni les modeles ni les figures
-
-# captures du vrai jeu (Nintendo) : gardées en local, hors dépôt
-runs/publish/miniature*.png
+# dossier de publication des vidéos (notes internes, miniatures du vrai jeu) : local seulement
+runs/publish/
