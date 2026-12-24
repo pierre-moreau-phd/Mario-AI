@@ -25,3 +25,6 @@ venv/
 # macOS
 
 # sorties generees (rendus, audio, logs) — ni les modeles ni les figures
+
+# captures du vrai jeu (Nintendo) : gardées en local, hors dépôt
+runs/publish/miniature*.png
