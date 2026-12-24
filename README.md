@@ -77,4 +77,6 @@ nes-py (émulateur NES) · OpenCV · pygame · ffmpeg
 
 ---
 
+Licence : MIT (voir [LICENSE](LICENSE)).
+
 Projet de Pierre Moreau — https://pierre-moreau-phd.github.io/CV/
