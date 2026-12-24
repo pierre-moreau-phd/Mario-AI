@@ -10,7 +10,10 @@ import sys, os, subprocess
 import numpy as np
 import pygame
 
-sys.path.insert(0, os.path.expanduser("~/Projets/videos/tiktok-ia-playbook"))
+# Musique : bibliothèque `studio` facultative (variable STUDIO_PATH, sinon dossier voisin
+# ../tiktok-ia-playbook). Sans elle, le montage se fait sans musique.
+sys.path.insert(0, os.environ.get("STUDIO_PATH", os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "tiktok-ia-playbook")))
 try:
     from studio import music as studio_music
 except Exception:
